@@ -40,17 +40,23 @@ pipeline{
             }
         }
 
-        stage('Push') {
+        stage('Trivy Image Scan') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'dockerhub-token', passwordVariable: 'DOCKERHUB_PWD', usernameVariable: 'DOCKERHUB_USER')]) {
-                    sh '''
-                        echo "$DOCKERHUB_PWD" | docker login -u "$DOCKERHUB_USER" --password-stdin
-                        docker push "$IMAGE:$TAG"
-                        docker push "$IMAGE:latest"
-                        docker logout
-                    '''
-                }
+                sh 'trivy image --severity HIGH,CRITICAL --exit-code 1 "$IMAGE:$TAG"'
             }
         }
+
+        // stage('Push') {
+        //     steps {
+        //         withCredentials([usernamePassword(credentialsId: 'dockerhub-token', passwordVariable: 'DOCKERHUB_PWD', usernameVariable: 'DOCKERHUB_USER')]) {
+        //             sh '''
+        //                 echo "$DOCKERHUB_PWD" | docker login -u "$DOCKERHUB_USER" --password-stdin
+        //                 docker push "$IMAGE:$TAG"
+        //                 docker push "$IMAGE:latest"
+        //                 docker logout
+        //             '''
+        //         }
+        //     }
+        // }
     }
 }
