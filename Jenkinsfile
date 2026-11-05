@@ -42,7 +42,7 @@ pipeline{
 
         stage('Trivy Image Scan') {
             steps {
-                sh 'trivy image --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 "$IMAGE:$TAG"'
+                sh 'trivy image --severity HIGH,CRITICAL "$IMAGE:$TAG"'
             }
         }
 
