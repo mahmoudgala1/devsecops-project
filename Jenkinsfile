@@ -1,8 +1,14 @@
 pipeline{
     agent any
 
+    tools {
+        maven 'maven3'
+    }
+
     environment {
         SONAR_IP = 'sonarqube'
+        IMAGE = 'mahmoudgala1/java-demo'
+        TAG = "${BUILD_NUMBER}"
     }
 
     stages{
@@ -20,6 +26,29 @@ pipeline{
                      -Dsonar.host.url=http://${SONAR_IP}:9000 \
                      -Dsonar.login=${SONAR_TOKEN} \
                      -Dsonar.qualitygate.wait=true'
+                }
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh '''
+                    docker build \
+                        -t "$IMAGE:$TAG" \
+                        -t "$IMAGE:latest" .
+                '''
+            }
+        }
+
+        stage('Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-token', passwordVariable: 'DOCKERHUB_PWD', usernameVariable: 'DOCKERHUB_USER')]) {
+                    sh '''
+                        echo "$DOCKERHUB_PWD" | docker login -u "$DOCKERHUB_USER" --password-stdin
+                        docker push "$IMAGE:$TAG"
+                        docker push "$IMAGE:latest"
+                        docker logout
+                    '''
                 }
             }
         }
