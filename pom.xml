@@ -36,12 +36,12 @@
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>2.14.1</version> <!-- Log4Shell CVE-2021-44228 -->
+            <version>2.17.1</version> <!-- Log4Shell CVE-2021-44228 -->
         </dependency>
         <dependency>
             <groupId>commons-collections</groupId>
             <artifactId>commons-collections</artifactId>
-            <version>3.2.1</version> <!-- deserialization gadget CVE-2015-7501 -->
+            <version>3.2.2</version> <!-- deserialization gadget CVE-2015-7501 -->
         </dependency>
 
         <!-- Test -->
