@@ -6,10 +6,6 @@ pipeline{
             steps {
                 sh 'trivy fs --severity HIGH,CRITICAL --exit-code 1 .'
             }
-
-            post {
-                // always { archiveArtifacts artifacts: 'trivy-fs-report.json', allowEmptyArchive: true }
-            }
         }
     }
 }
