@@ -14,7 +14,7 @@ pipeline{
     stages{
         stage('Trivy FS Scan') {
             steps {
-                sh 'trivy fs --severity HIGH,CRITICAL --exit-code 1 .'
+                sh 'trivy fs --exit-code 1 --severity HIGH,CRITICAL .'
             }
         }
 
@@ -33,7 +33,8 @@ pipeline{
         stage('Build') {
             steps {
                 sh '''
-                    docker build \
+                    export DOCKER_BUILDKIT=0
+                    docker build --platform linux/amd64 \
                         -t "$IMAGE:$TAG" \
                         -t "$IMAGE:latest" .
                 '''
@@ -42,7 +43,7 @@ pipeline{
 
         stage('Trivy Image Scan') {
             steps {
-                sh 'trivy image --severity HIGH,CRITICAL "$IMAGE:$TAG"'
+                sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL "$IMAGE:$TAG"'
             }
         }
 
