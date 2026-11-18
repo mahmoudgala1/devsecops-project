@@ -47,17 +47,17 @@ pipeline{
             }
         }
 
-        // stage('Push') {
-        //     steps {
-        //         withCredentials([usernamePassword(credentialsId: 'dockerhub-token', passwordVariable: 'DOCKERHUB_PWD', usernameVariable: 'DOCKERHUB_USER')]) {
-        //             sh '''
-        //                 echo "$DOCKERHUB_PWD" | docker login -u "$DOCKERHUB_USER" --password-stdin
-        //                 docker push "$IMAGE:$TAG"
-        //                 docker push "$IMAGE:latest"
-        //                 docker logout
-        //             '''
-        //         }
-        //     }
-        // }
+        stage('Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-token', passwordVariable: 'DOCKERHUB_PWD', usernameVariable: 'DOCKERHUB_USER')]) {
+                    sh '''
+                        echo "$DOCKERHUB_PWD" | docker login -u "$DOCKERHUB_USER" --password-stdin
+                        docker push "$IMAGE:$TAG"
+                        docker push "$IMAGE:latest"
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 }
