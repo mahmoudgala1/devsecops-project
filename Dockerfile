@@ -1,14 +1,15 @@
 FROM eclipse-temurin:21
 
+USER root
+RUN apt-get update \
+&& apt-get install -y --no-install-recommends --only-upgrade \
+libc6 libc-bin locales libc-gconv-modules-extra \
+&& rm -rf /var/lib/apt/lists/* \
+&& rm -f /usr/bin/pebble
+
 WORKDIR /app
-
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
-
 COPY target/vulnerable-app-1.0.0.jar app.jar
 
 EXPOSE 8080
 
-CMD ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

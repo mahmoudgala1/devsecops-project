@@ -34,7 +34,7 @@ pipeline{
             steps {
                 sh '''
                     export DOCKER_BUILDKIT=0
-                    docker build --platform linux/amd64 \
+                    docker build --pull --no-cache --platform linux/amd64 \
                         -t "$IMAGE:$TAG" \
                         -t "$IMAGE:latest" .
                 '''
